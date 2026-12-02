@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 5. Return Onion Encryption}\par\medskip
+\hrule\medskip
+\begin{algorithmic}[1]
+\setlength{\itemsep}{2pt}
+    \Require ${sk}_{{RS}}, {ct}_{j-1}, {st}_{i-1}$, where $1 \leq j \leq \ell$
+    \Ensure ${ct}_j$
+    \Statex \strut
+    \State ${ct}_{\ell} \gets {Enc_{K_{AB}}}(T_{B,i}, N_{B,i}, \gamma_{B,i}, {AD}_B)$
+    \For{$j=\ell$ \textbf{downto} $1$}
+        \State ${ct}_{j-1} \gets {Enc_{{pk}_{{RS}_j}}}({ct}_j)$
+    \EndFor
+    \State Send ${ct}_0$ to ${RS}_1$
+\end{algorithmic}
+\end{document}

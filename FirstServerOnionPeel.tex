@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 4-1. First Server Onion Peel}\par\medskip
+\hrule\medskip
+\begin{algorithmic}[1]
+    \setlength{\itemsep}{2pt}
+    \Require ${sk}_{S_1}, T_{A,i+1}, N_{A,i+1}, \gamma_{A,i+1}, {AD}_A$
+    \Ensure ${ct}_1, {st}_1$
+    \Statex \strut
+    \State ${ct}_1, r_1, A', B' \gets
+        {Dec}_{{sk}_{S_1}}({ct}_0)$
+    \State ${st}_0 \gets
+        C_2, T_{A,i+1}, {Cu}_{A,i+1}, N_{A,i+1}, \gamma_{A,i+1}, {AD}_A$
+    \State ${st}_1 \gets {st}_0 \oplus r_1$
+    \State Send ${ct}_1, {st}_1$ to next Server
+\end{algorithmic}
+\end{document}

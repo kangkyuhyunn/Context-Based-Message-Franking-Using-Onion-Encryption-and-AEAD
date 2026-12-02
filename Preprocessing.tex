@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 1. Preprocessing}\par\medskip
+\hrule\medskip
+\begin{algorithmic}[1]
+    \setlength{\itemsep}{2pt}
+    \Require $K_{AB}, K_A, K_B, id_A, id_B$
+    \Ensure $A', B', C_{{Alice}}, C_{{Bob}}$
+    \Statex \strut
+    \State $A' \gets {Enc_{K_{AB}}}(id_A)$
+    \State $C_{{Alice}} \gets {Com.Commit_{K_A}}(A' \mathbin{\|} id_A)$
+    \State $B' \gets {Enc_{K_{AB}}}(id_B)$
+    \State $C_{{Bob}} \gets {Com.Commit_{K_B}}(B' \mathbin{\|} id_B)$
+\end{algorithmic}
+\end{document}

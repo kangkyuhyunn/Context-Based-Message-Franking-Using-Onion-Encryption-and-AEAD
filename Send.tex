@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 2. Send}\par\medskip
+\hrule\medskip
+
+% The source's distinction between S and s and its final pk_{S_i} are retained.
+\begin{algorithmic}[1]
+\setlength{\itemsep}{2pt}
+  \Require $m, S, K_{AB}, {Cu}_{A,i}, N_{A,i}, \gamma_{A,i}, {AD}_A$
+  \Ensure ${ct}_0, C_2, {Cu}_{A,i}, N_{A,i}, \gamma_{A,i}, {AD}_A$
+  \Statex \strut
+  \State $S \xleftarrow{R} \{0,1\}^{\lambda}$
+  \State $K_f, r_1, \ldots, r_n \gets G(s)$
+  \State $C_2 \gets {Com.Commit_{K_f}}(m)$
+  \State ${ct}_n \gets {Enc_{K_{AB}}}(m, S, A', B', K_A)$
+  \For{$i = n$ \textbf{downto} $2$}
+    \State ${ct}_{i-1} \gets {Enc_{{pk}_{S_i}}}(r_i)$
+  \EndFor
+  \State ${ct}_0 \gets {Enc_{{pk}_{S_i}}}({ct}_1, r_1, A', B')$
+  \State \textbf{Send} ${ct}_0, C_2, {Cu}_{A,i}, N_{A,i}, \gamma_{A,i}, {AD}_A$ \textbf{to} $S_1$
+\end{algorithmic}
+\end{document}

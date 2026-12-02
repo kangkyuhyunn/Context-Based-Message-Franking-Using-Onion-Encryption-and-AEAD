@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 6. Read}\par\medskip
+\hrule\medskip
+
+
+\begin{algorithmic}[1]
+\setlength{\itemsep}{2pt}
+  \Require $K_{AB}, {ct}_n, {st}_n, C_{{Alice}}, C_{{Bob}}$
+  \Ensure $m, T_{A,i}, N_{A,i}, \gamma_{A,i}, {AsD}_A$
+  \Statex \strut
+  \State $(m, S, A', B', K_A) \gets {Dec_{{sk}_{Si}}}({ct}_n)$
+  \State $K_f, r_1, \ldots, r_n \gets G(s)$
+  \For{$j = n$ \textbf{downto} $1$}
+    \State ${st}_{j-1} \gets {st}_j \oplus r_j$
+  \EndFor
+  \State $C_2, T_{A,i}, N_{A,i}, \gamma_{A,i}, {AsD}_A \gets {st}_0$
+  \State ${id}_A \gets {Dec_{K_{AB}}}(A')$
+  \State ${id}_B \gets {Dec_{K_{AB}}}(B')$
+  \If{${id}_A \ne {Alice}$ \textbf{or} ${id}_B \ne {Bob}$}
+    \State \textbf{abort}
+  \EndIf
+  \If{${Com.Open_{}}(C_2, K_f, m) \ne 1$}
+    \State \textbf{abort}
+  \EndIf
+  \If{${Com.Open}(C_{{Alice}}, K_A, (A' \mathbin{\|} {id}_A)) \ne 1$}
+    \State \textbf{abort}
+  \EndIf
+  \If{${CH}_{A,i} \ne H({ACK}_{A,i} \mathbin{\|} \sigma_{A,i})$}
+    \State \textbf{abort}
+  \EndIf
+  \State \Return $m, T_{A,i}, N_{A,i}, \gamma_{A,i}, {AD}_A$
+\end{algorithmic}
+\end{document}

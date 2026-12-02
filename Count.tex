@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 3. Count}\par\medskip
+\hrule\medskip
+
+% Keep the source's Cu/CU spelling and AD_A in the AEAD.Enc call.
+\begin{algorithmic}[1]
+  \setlength{\itemsep}{2pt}
+  \Require ${event}, Cu_{X,i}, N_{X,i}, \gamma_{X,i}, AD_X, C_2, A', B'$ where $X = A$ for Alice and $X = B$ for Bob
+  \Ensure $T_{X,i+1}, Cu_{X,i+1}, N_{X,i+1}, \gamma_{X,i+1}$
+  \Statex \strut
+  \State $\bigl(SC_{X,i}, RC_{X,i}\bigr) \text{ or } \bot
+    \gets {AEAD.Dec}\bigl(K_S, (Cu_{X,i}, N_{X,i}, \gamma_{X,i}, AD_X)\bigr)$
+  \If{${AEAD.Dec}$ result $= \bot$}
+    \State \textbf{abort}
+  \EndIf
+  % The source has no end if between Send and Receive. Retain its line numbers.
+  \State \textbf{if} ${event} = {Send}$ \textbf{then}
+  \State \hspace{\algorithmicindent}$SC_{X,i+1} \gets SC_{X,i} + 1$
+  \State \hspace{\algorithmicindent}$RC_{X,i+1} \gets RC_{X,i}$
+  \If{${event} = {Receive}$}
+    \State $SC_{X,i+1} \gets SC_{X,i}$
+    \State $RC_{X,i+1} \gets RC_{X,i} + 1$
+  \EndIf
+  \State $N_{X,i+1} \gets {Update}\,N_{X,i}$
+  \State $Cu_{X,i+1}, N_{X,i+1} \gets
+    {AEAD.Enc_{K_S}}\bigl(N_{X,i+1}, SC_{X,i+1}, RC_{X,i+1}, AD_A\bigr)$
+  \State ${ACK}_{X,i+1} \gets
+    ({event}, {Server}_{{id}}, C_2, C_{{Alice}}, A', B', Cu_{X,i+1})$
+  \State $\sigma_{X,i+1} \gets {MAC.Sign_{K_{MS}}}({ACK}_{X,i+1})$
+  \State $CH_{X,i+1} \gets H({ACK}_{X,i+1} \mathbin{\|} \sigma_{X,i+1})$
+  \State $T_{X,i+1} \gets ({ACK}_{X,i+1}, CH_{X,i+1}, \sigma_{X,i+1})$
+  \State \textbf{Send} $T_{X,i+1}, Cu_{X,i+1}, N_{X,i+1}, \gamma_{X,i+1}$ \textbf{to} $X$
+\end{algorithmic}
+\end{document}

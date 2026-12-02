@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 4-3. Return Onion Peel}\par\medskip
+\hrule\medskip
+\begin{algorithmic}[1]
+\setlength{\itemsep}{2pt}   
+    \Require ${sk}_{{RS}}, {ct}_{j-1}, {st}_{i-1}$, where $1 \leq j \leq \ell$
+    \Ensure ${ct}_j$
+    \Statex \strut
+    \State ${ct}_j \gets {Dec_{{sk}_{{RS}_i}}}({ct}_{j-1})$
+    \If{$j \leq \ell$}
+        \State Send ${ct}_j$ to ${RS}_{j+1}$
+    \Else
+        \State Send ${ct}_{\ell}$ to Alice
+    \EndIf
+\end{algorithmic}
+\end{document}

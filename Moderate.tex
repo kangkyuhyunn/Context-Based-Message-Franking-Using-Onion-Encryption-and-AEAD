@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 7. Moderate}\par\medskip
+\hrule\medskip
+
+{\small
+\begin{algorithmic}[1]
+\setlength{\itemsep}{2pt}
+    \Require $\mathit{Report}_{B}$ from Bob, Moderate Report (${MR}$)
+    \Ensure Moderate Report (${MR}$)
+    \Statex \strut
+    \State $\mathit{Report}_{B} \gets
+        \bigl(\{m_i^{B}, C_{2,i}^{B}, K_{f,i}^{B}, Q_{B,i}^{B}, Q_{A,i}^{B}\}_{i=1}^{n},
+        A', K_A, \mathit{id}_A, C_A\bigr)$
+    \Statex \hspace{\algorithmicindent}
+        $Q_{B,i}^{B} \gets T_{B,i}^{B}, N_{B,i}^{B}, \gamma_{B,i}^{B}, \mathit{AD}_{B,i}^{B}$
+    \Statex \hspace{\algorithmicindent}
+        $Q_{A,i}^{B} \gets T_{A,i}^{B}, N_{A,i}^{B}, \gamma_{A,i}^{B}, \mathit{AD}_{A,i}^{B}$
+    \State Request Alice's $Q_{A,i}^{A}, Q_{B,i}^{A}, m_i^{A}, C_{2,i}^{A}$
+        (corresponding to $i=1,\ldots,n$)
+    \Statex \hspace{\algorithmicindent}
+        $Q_{A,i}^{A} \gets T_{A,i}^{A}, N_{A,i}^{A}, \gamma_{A,i}^{A}, \mathit{AD}_{A,i}^{A}$
+    \Statex \hspace{\algorithmicindent}
+        $Q_{B,i}^{A} \gets T_{B,i}^{A}, N_{B,i}^{A}, \gamma_{B,i}^{A}, \mathit{AD}_{B,i}^{A}$
+    \State Compare
+        $T^{A}, N^{A}, \gamma^{A}, \mathit{AD}^{A}
+        \mathrel{==} T^{B}, N^{B}, \gamma^{B}, \mathit{AD}^{B}$
+    \For{$i=1$ to $n$}
+        \If{${MAC.Verify_{K_{{MS}}}}(\mathit{ACK}_i^{B}, \sigma_i^{B}) = 0$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        \EndIf
+        \If{$\mathit{CH}_i^{B} \ne H(\mathit{ACK}_i^{B} \mathbin{\|} \sigma_i^{B})$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        \EndIf
+        \If{${AEAD.Dec}_{K_S}(\mathit{Cu}_i^{B}, N_i^{B}, \gamma_i^{B}, \mathit{AD}^{B}) = \bot$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        \EndIf
+        \If{${Com.Open}(C_{2,i}, K_{f,i}, m_i) = 0$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        \EndIf
+    \EndFor
+    \For{$i=1$ to $n$}
+        \If{${MAC.Verify_{K_{{MS}}}}(\mathit{ACK}_i^{A}, \sigma_i^{A}) = 0$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        \EndIf
+        \If{$\mathit{CH}_i^{A} \ne H(\mathit{ACK}_i^{A} \mathbin{\|} \sigma_i^{A})$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        \EndIf
+        \If{${AEAD.Dec}_{K_S}(\mathit{Cu}_i^{A}, N_i^{A}, \gamma_i^{A}, \mathit{AD}^{A}) = \bot$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        \EndIf
+        \If{${Com.Open}(C_{2,i}, K_{f,i}, m_i) = 0$}
+            \State ${MR} \gets {MR} \cup \{(\mathit{Alice}, i, \mathit{Fail})\}$
+            \State Abort
+        % The paper prints line number 37 for both Abort and EndIf.
+        \addtocounter{ALG@line}{-1}
+        \EndIf
+    \EndFor
+    \For{each party $X$}
+        \For{each event $i$}
+            \If{$(\mathit{CU}_{X,i}, C_{2,i})$ appears before}
+                \State Detect Replay
+                \State ${MR} \gets {MR} \cup \{\textit{Detect Replay}\}$
+            \EndIf
+        \EndFor
+    \EndFor
+    \State Check Counter sequence consistency
+    \State ${MR} \gets {MR} \cup \{\textit{Counter Result}\}$
+    \State \Return Moderate Report
+\end{algorithmic}
+}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\pagestyle{empty}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\noindent{\Large\bfseries Algorithm 4-2. Intermediate Onion Peel}\par\medskip
+\hrule\medskip
+\begin{algorithmic}[1]
+    \setlength{\itemsep}{2pt}
+    \Require ${sk}_{S_i}, {ct}_{i-1}, {st}_{i-1}, \ 2 \leq i \leq n$
+    \Ensure ${ct}_i, {st}_i$
+    \Statex \strut
+    \State ${ct}_i, r_i \gets {Dec}_{{sk}_{S_i}}({ct}_{i-1})$
+    \State ${st}_i \gets {st}_{i-1} \oplus r_i$
+    \If{$i < n$}
+        \State Send $({ct}_i, {st}_i)$ to $S_{i+1}$
+    \Else
+        \State Send $({ct}_n, {st}_n)$ to Bob
+    \EndIf
+\end{algorithmic}
+\end{document}
